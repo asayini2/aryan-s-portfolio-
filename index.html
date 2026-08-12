@@ -469,6 +469,9 @@ section[id], div[id], span[id] { scroll-margin-top: calc(var(--nav-h) + 8px); }
 .summary h3 { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
 .summary p { font-size: 15px; color: var(--text-2); margin-top: 8px; letter-spacing: -0.01em; }
 .summary__meta { font-size: 12px; color: var(--text-3); margin-top: 12px; letter-spacing: .02em; text-transform: uppercase; }
+.summary__did { list-style: none; display: grid; gap: 7px; margin-top: 14px; }
+.summary__did li { font-size: 14px; color: var(--text-2); padding-left: 18px; position: relative; }
+.summary__did li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 .summary__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; }
 .summary__role {
   display: inline-block; font-size: 12px; font-weight: 500;
@@ -1309,7 +1312,7 @@ const SITE = {
      `introMs`; the last one is left standing before the page reveals. */
   intro: {
     ms: 10000,
-    eyebrow: 'EasySlice · Argil · Manus · Knowlify · Brandon Hwang · Hustl',
+    eyebrow: 'EasySlice · Hustl · Argil · Brandon Hwang · Manus · Knowlify',
     phrases: ['I create demand.'],
     cta: 'Down to my portfolio'
   },
@@ -1335,14 +1338,14 @@ const SITE = {
     { value: 2,        label: 'YC backed partners' },
     { value: 3000000,  display: '3M',  label: 'Views in a week' },
     { value: 50000,    display: '50K', label: 'Followers in 2 months' },
-    { value: 500000,   display: '500K', label: 'Views as videographer' }
+    { value: 500000,   display: '500K', label: 'Long form views as videographer' }
   ],
 
   about: {
     title: 'I build personal brands for startups, then prove them in the numbers.',
     paragraphs: [
       'Started with founder led marketing for my own startup, Hustl, and it blew up.',
-      'I handle social media for EasySlice, and I run creator programs at Manus, Argil, and Knowlify, making the brand videos myself. I also shoot as videographer for Brandon Hwang, an upcoming YouTuber formerly with MrBeast, Speed, and AMP.',
+      'I handle social media for EasySlice, run the creator program at Argil, and shoot as videographer for Brandon Hwang, an upcoming YouTuber formerly with MrBeast, Speed, and AMP. I also do UGC for Manus and Knowlify as add ons.',
       'Creating and teaching go hand in hand. I build the system, prove it on camera, then coach the team to run it.',
       'I also host builder nights, hackathons, and networking mixers that have brought in over 1000 people, with partners like Google, NVIDIA, Base44, Lovable, Pieces, WorkOS and more.'
     ],
@@ -1395,40 +1398,8 @@ const BRANDS = [
     role: 'Social Media',
     summary: 'I handled social media for EasySlice end to end and took the account from a standing start to 50K followers in two months, making the brand videos myself.',
     highlights: [{ v: '0 → 50K', l: 'Followers in 2 months' }],
-    did: ['Ran social media end to end', 'Made the brand videos myself'],
+    did: ['Ran social media end to end', 'Made the brand videos myself', 'Grew the account from a standing start'],
     result: ['0 → 50K followers in 2 months'] },
-
-  { id: 'argil', name: 'Argil', mark: 'AR', category: 'UGC program', year: '', color: '#0A84FF',
-    wordmark: 'Argil', badge: { label: 'YC', bg: '#ff6600', title: 'Backed by Y Combinator' },
-    role: 'Creator Program',
-    summary: 'I run the creator program at Argil, creating brand videos myself. One week did 3M views.',
-    highlights: [{ v: '3M', l: 'Views in a week' }],
-    did: ['Built and run the creator program', 'Created brand videos myself'],
-    result: ['3M views in a week'] },
-
-  { id: 'manus', name: 'Manus', mark: 'MA', category: 'Coaching & format design', year: '', color: '#30D158',
-    wordmark: 'Manus', badge: { label: 'META', bg: '#0866ff', title: 'Acquired by Meta' },
-    role: 'Creator Program',
-    summary: 'I run creator coaching at Manus and helped build the format this post runs on. Manus has since been acquired by Meta.',
-    highlights: [{ v: 'Meta', l: 'Acquired by' }],
-    did: ['Creator coaching', 'Helped build the format'],
-    result: [] },
-
-  { id: 'knowlify', name: 'Knowlify', mark: 'KN', category: 'Partner', year: '', color: '#FFD60A',
-    wordmark: 'Knowlify', badge: { label: 'YC', bg: '#ff6600', title: 'Backed by Y Combinator' },
-    role: 'Creator Program',
-    summary: 'I run the creator program at Knowlify. Selected work is going up shortly.',
-    highlights: [],
-    did: [],
-    result: [] },
-
-  { id: 'brandon', name: 'Brandon Hwang', mark: 'BH', category: 'Upcoming YouTuber, formerly MrBeast, Speed, and AMP', year: '', color: '#FF9F0A',
-    wordmark: 'Brandon Hwang',
-    role: 'Videographer',
-    summary: 'Videographer for Brandon Hwang, an upcoming YouTuber formerly with MrBeast, Speed, and AMP. Three videos at 500K views and counting, plus a short that did 2.2M.',
-    highlights: [{ v: '2.2M', l: 'Views on the short' }, { v: '500K', l: 'Views across 3 videos' }],
-    did: ['Shot and edited the videos'],
-    result: ['500K views across 3 videos'] },
 
   { id: 'hustl', name: 'Hustl', mark: 'HU', category: 'First UGC project', year: '', color: '#FF453A',
     wordmark: 'Hustl',
@@ -1436,6 +1407,38 @@ const BRANDS = [
     summary: 'My own startup. I grew it with founder led marketing, and it blew up.',
     highlights: [],
     did: ['Founder led marketing for my own startup', 'Made the videos myself'],
+    result: [] },
+
+  { id: 'argil', name: 'Argil', mark: 'AR', category: 'UGC program', year: '', color: '#0A84FF',
+    wordmark: 'Argil', badge: { label: 'YC', bg: '#ff6600', title: 'Backed by Y Combinator' },
+    role: 'Creator Program',
+    summary: 'I run the creator program at Argil, creating brand videos myself. One week did 3M views.',
+    highlights: [{ v: '3M', l: 'Views in a week' }],
+    did: ['Restructured the UGC program', 'Run the creator program', 'Created brand videos myself'],
+    result: ['3M views in a week'] },
+
+  { id: 'brandon', name: 'Brandon Hwang', mark: 'BH', category: 'Upcoming YouTuber, formerly MrBeast, Speed, and AMP', year: '', color: '#FF9F0A',
+    wordmark: 'Brandon Hwang',
+    role: 'Videographer',
+    summary: 'Videographer for Brandon Hwang, an upcoming YouTuber formerly with MrBeast, Speed, and AMP. 2.2M views short form and 500K long form.',
+    highlights: [{ v: '2.2M', l: 'Short form views' }, { v: '500K', l: 'Long form views' }],
+    did: ['Videographer, shot and edited', 'Short form and long form'],
+    result: ['2.2M views short form', '500K views long form'] },
+
+  { id: 'manus', name: 'Manus', mark: 'MA', category: 'Add on', year: '', color: '#30D158',
+    wordmark: 'Manus', badge: { label: 'META', bg: '#0866ff', title: 'Acquired by Meta' },
+    role: 'UGC · Add on',
+    summary: 'UGC at Manus. I helped build the format this post runs on. Manus has since been acquired by Meta.',
+    highlights: [{ v: 'Meta', l: 'Acquired by' }],
+    did: ['UGC', 'Helped build the format this post runs on'],
+    result: [] },
+
+  { id: 'knowlify', name: 'Knowlify', mark: 'KN', category: 'Add on', year: '', color: '#FFD60A',
+    wordmark: 'Knowlify', badge: { label: 'YC', bg: '#ff6600', title: 'Backed by Y Combinator' },
+    role: 'UGC · Add on',
+    summary: 'UGC at Knowlify. Selected work is going up shortly.',
+    highlights: [],
+    did: ['UGC'],
     result: [] }
 ];
 
@@ -2155,7 +2158,7 @@ const ACCOUNTS = [
     const views = workOn.reduce((s, w) => s + (w.views || 0), 0);
     if (views > 0) stats.push({ v: fmt(views), l: 'Views delivered' });
 
-    stats.push({ v: String(workOn.length), l: workOn.length === 1 ? 'Video' : 'Videos' });
+    if (workOn.length) stats.push({ v: String(workOn.length), l: workOn.length === 1 ? 'Video' : 'Videos' });
 
     const meta = one
       ? [one.category, one.year].filter(Boolean).join(' · ')
@@ -2169,6 +2172,9 @@ const ACCOUNTS = [
         (one && one.role ? '<span class="summary__role">' + esc(one.role) + '</span>' : '') +
         '<h3>' + esc(one ? one.name : picked.length + ' partners selected') + '</h3>' +
         '<p>' + esc(one ? one.summary : picked.map(b => b.name).join(' · ')) + '</p>' +
+        (one && one.did && one.did.length
+          ? '<ul class="summary__did">' + one.did.map(d => '<li>' + esc(d) + '</li>').join('') + '</ul>'
+          : '') +
         (meta ? '<p class="summary__meta">' + esc(meta) + '</p>' : '') +
       '</div>' +
       '<div class="summary__stats">' + stats.slice(0, 4).map(s =>
